@@ -1,0 +1,186 @@
+[
+  {
+    "id": "chunk_000",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n作業系統:Windows 11 Pro (GIGABYTE recommends Windows 11 Pro for business.)\nWindows 11 Home\nUEFI Shell OS",
+    "category": "作業系統",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_001",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n中央處理器:Intel® Core™ Ultra 9 Processor 275HX (36MB cache, up to 5.4 GHz, 24 cores, 24 threads)",
+    "category": "中央處理器",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_002",
+    "text": "AORUS MASTER 16 AM6H(適用型號:BZH)\n顯示晶片:NVIDIA® GeForce RTX™ 5090 Laptop GPU\n24GB GDDR7\n175W Maximum Graphics Power with Dynamic Boost*\nAI Boost : 1797 MHz (1597 MHz Boost Clock + 200 MHz OC)*\n*May vary by scenario",
+    "category": "顯示晶片",
+    "product_types": [
+      "BZH"
+    ]
+  },
+  {
+    "id": "chunk_003",
+    "text": "AORUS MASTER 16 AM6H(適用型號:BYH)\n顯示晶片:NVIDIA® GeForce RTX™ 5080 Laptop GPU\n16GB GDDR7\n175W Maximum Graphics Power with Dynamic Boost*\nAI Boost : 1902 MHz (1702 MHz Boost Clock + 200 MHz OC)*\n*May vary by scenario",
+    "category": "顯示晶片",
+    "product_types": [
+      "BYH"
+    ]
+  },
+  {
+    "id": "chunk_004",
+    "text": "AORUS MASTER 16 AM6H(適用型號:BXH)\n顯示晶片:NVIDIA® GeForce RTX™ 5070 Ti Laptop GPU\n12GB GDDR7\n140W Maximum Graphics Power with Dynamic Boost*\nAI Boost : 1962 MHz (1762 MHz Boost Clock + 200 MHz OC)*\n*May vary by scenario",
+    "category": "顯示晶片",
+    "product_types": [
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_005",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n顯示器:16\" 16:10\nOLED WQXGA (2560×1600) 240Hz, 1ms, DCIP-3 100%, 500nits (peak), 1,000,000:1\nNVIDIA® G-SYNC®\nNVIDIA® Advanced Optimus\nVESA DisplayHDR True Black 500\nVESA ClearMR 10000\nPantone® Validated\nTÜV Rheinland Low Blue Light\nDolby Vision®",
+    "category": "顯示器",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_006",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n記憶體:Up to 64GB DDR5 5600MHz\n* 2x SO-DIMM sockets for expansion",
+    "category": "記憶體",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_007",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n儲存裝置:1x PCIe Gen5 M.2 slot\n1x PCIe Gen4x4 M.2 slots\nUp to 4TB PCIe NVMe™ M.2 SSD\n*The storage capacity may differ by country and region. Please contact your local dealers or retailers for the latest product information.\n**If there is any abnormality that cannot be attributed to Gigabyte/AORUS during the warranty period, it is not covered by the warranty. More info:https://member.aorus.com/global/productwarranty",
+    "category": "儲存裝置",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_008",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n鍵盤種類:3-zone RGB Backlit Keyboard, Up to 1.7mm Key-travel (Support N-Key)",
+    "category": "鍵盤種類",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_009",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n連接埠:Left Side:\n1 x DC in\n1 x RJ-45\n1 x HDMI 2.1\n1 x Type-A support USB3.2 Gen2\n1 x Type-C with Thunderbolt™5 (support USB4, DisplayPort™ 2.1 and Power Delivery 3.0)\nRight Side:\n1 x Type-A support USB3.2 Gen2\n1 x Type-C with Thunderbolt™4 (support USB4, DisplayPort™ 1.4 and Power Delivery 3.0)\n1 x MicroSD (UHS-II)\n1 x Audio Jack support mic / headphone combo",
+    "category": "連接埠",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_010",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n音效:4x 2W speakers\nMicrophone\nDolby Atmos®\nSmart Amp Technology",
+    "category": "音效",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_011",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n通訊:WIFI 7 (802.11be 2x2)\nLAN: 1G\nBluetooth v5.4",
+    "category": "通訊",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_012",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n視訊鏡頭:FHD (1080p) IR Webcam\nBuild-in array Microphone\nSupport Windows Hello Face Authentication",
+    "category": "視訊鏡頭",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_013",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n安全裝置:Firmware-based TPM, supports Intel® Platform Trust Technology (Intel® PTT)",
+    "category": "安全裝置",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_014",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n電池:Li-ion 99Wh",
+    "category": "電池",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_015",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n變壓器:330W AC Adapter",
+    "category": "變壓器",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_016",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n尺寸:357 x 254 x 23~29.9 mm\n*The dimensions of the laptop may vary according to the configuration, manufacturing process and measurement method, please refer to the actual situation.",
+    "category": "尺寸",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_017",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n重量:~2.5 kg\n*The weight of the laptop may vary according to the configuration, manufacturing process and measurement method, please refer to the actual situation.",
+    "category": "重量",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  },
+  {
+    "id": "chunk_018",
+    "text": "AORUS MASTER 16 AM6H(適用型號:全系列 BZH/BYH/BXH)\n顏色:Dark Tide",
+    "category": "顏色",
+    "product_types": [
+      "BZH",
+      "BYH",
+      "BXH"
+    ]
+  }
+]

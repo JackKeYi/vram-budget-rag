@@ -78,7 +78,7 @@ cmake --build build --config Release --target llama-server -j
 ### 5. 建立資料索引（依序執行）
 
 ```bash
-cd ~/vram-budget-rag/scripts
+cd vram-budget-rag/scripts
 uv run python3 extract_specs.py     # 解析原始 HTML，產出 data/processed/raw_by_sku.json
 uv run python3 build_records.py     # 跨型號比對共用/差異，產出 records.json
 uv run python3 build_chunks.py      # 組裝成 chunk 文字，產出 chunks.json
@@ -99,7 +99,7 @@ uv run python3 test_generation.py
 ### 7. 互動式 Demo
 
 ```bash
-cd ~/vram-budget-rag
+cd vram-budget-rag
 uv run python3 main.py
 ```
 

@@ -41,15 +41,12 @@ uv sync
 ### 2. 編譯 llama.cpp（可攜式，不綁定特定 GPU 架構）
 
 ```bash
-sudo apt update
-sudo apt install -y git clang cmake libcurl4-openssl-dev libssl-dev
-
 git clone https://github.com/ggml-org/llama.cpp ~/llama.cpp
 cd ~/llama.cpp
 cmake -B build -DGGML_NATIVE=ON -DGGML_CUDA=ON -DGGML_CURL=ON -DGGML_RPC=ON
 cmake --build build --config Release --target llama-server -j
 ```
-
+- C/C++ 編譯環境（`gcc`/`g++`）
 > `GGML_NATIVE=ON` 會自動偵測執行編譯當下的 GPU 架構，同一份指令在不同硬體上都能正確編譯，不綁定任何特定 GPU 型號。
 
 ### 3. 啟動生成模型 server

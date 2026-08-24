@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+
 from vram_budget_rag.generation import ask_with_timing
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent

@@ -1,4 +1,5 @@
 import json
+
 all_product_types = ["BZH", "BYH", "BXH"]
 with open("../data/processed/records.json", encoding="utf-8") as f:
     records = json.load(f)

@@ -1,71 +1,71 @@
 [
   {
     "text": "AORUS MASTER 16 AM6H 最大支援記憶體為 64GB DDR5 5600MHz。",
-    "ttft_s": 0.083,
-    "tps": 77.43,
+    "ttft_s": 0.072,
+    "tps": 77.45,
     "token_count": 30,
     "query": "AORUS MASTER 16 AM6H 記憶體最大支援多少？"
   },
   {
     "text": "螢幕更新率是 240Hz。",
-    "ttft_s": 0.081,
-    "tps": 76.61,
+    "ttft_s": 0.08,
+    "tps": 75.18,
     "token_count": 11,
     "query": "螢幕更新率是多少赫茲？"
   },
   {
-    "text": "顯卡 VRAM 大小依適用型號而不同，具體如下：\n\n- AORUS MASTER 16 AM6H (適用型號: BYH)：24GB GDDR7  \n- AORUS MASTER 16 AM6H (適用型號: BZH)：24GB GDDR7  \n- AORUS MASTER 16 AM6H (適用型號: BXH)：12GB GDDR7",
-    "ttft_s": 0.058,
-    "tps": 76.24,
+    "text": "根據不同適用型號的規格，顯卡 VRAM 大小如下：\n\n- AORUS MASTER 16 AM6H（適用型號: BYH）：24GB GDDR7  \n- AORUS MASTER 16 AM6H（適用型號: BZH）：24GB GDDR7  \n- AORUS MASTER 16 AM6H（適用型號: BXH）：12GB GDDR7",
+    "ttft_s": 0.051,
+    "tps": 75.96,
     "token_count": 97,
     "query": "顯卡 VRAM 多大？"
   },
   {
     "text": "The battery capacity is 99Wh (Li-ion).",
-    "ttft_s": 0.085,
-    "tps": 74.83,
+    "ttft_s": 0.081,
+    "tps": 75.2,
     "token_count": 12,
     "query": "What is the battery capacity?"
   },
   {
     "text": "The AORUS MASTER 16 AM6H has different GPUs depending on the model variant:\n\n- For model BYH: NVIDIA® GeForce RTX™ 5080 Laptop GPU  \n- For model BZH: NVIDIA® GeForce RTX™ 5090 Laptop GPU  \n- For model BXH: NVIDIA® GeForce RTX™ 5070 Ti Laptop GPU",
-    "ttft_s": 0.064,
-    "tps": 77.03,
+    "ttft_s": 0.067,
+    "tps": 76.68,
     "token_count": 80,
     "query": "What GPU does the AORUS MASTER 16 have?"
   },
   {
-    "text": "這台 laptop 的儲存裝置規格如下：\n\n- 1x PCIe Gen5 M.2 slot  \n- 1x PCIe Gen4x4 M.2 slot  \n- 最大支援 4TB PCIe NVMe™ M.2 SSD  \n\n*儲存容量可能因國家和地區而異，建議聯絡當地經銷商或零售商以取得最新產品資訊。*",
-    "ttft_s": 0.104,
-    "tps": 77.23,
-    "token_count": 81,
+    "text": "這台 laptop 的儲存裝置最大支援至 4TB PCIe NVMe™ M.2 SSD。\n\n詳細資訊如下：\n- 1x PCIe Gen5 M.2 slot  \n- 1x PCIe Gen4x4 M.2 slot  \n- 最大儲存容量：Up to 4TB PCIe NVMe™ M.2 SSD  \n\n*儲存容量可能因國家或地區而異，建議洽詢當地經銷商或零售商以取得最新產品資訊。*",
+    "ttft_s": 0.036,
+    "tps": 76.49,
+    "token_count": 102,
     "query": "這台 laptop 的 storage 有多大？"
   },
   {
-    "text": "背景資料中未提及 BXH 型號的顯示晶片規格。因此無法提供相關資訊。",
-    "ttft_s": 0.092,
-    "tps": 73.23,
-    "token_count": 22,
+    "text": "BXH 型號的顯示晶片規格是：  \nNVIDIA® GeForce RTX™ 5070 Ti Laptop GPU  \n12GB GDDR7  \n140W Maximum Graphics Power with Dynamic Boost*  \nAI Boost : 1962 MHz (1762 MHz Boost Clock + 200 MHz OC)*  \n*May vary by scenario",
+    "ttft_s": 0.064,
+    "tps": 77.31,
+    "token_count": 79,
     "query": "BXH 型號的顯示晶片規格是什麼？"
   },
   {
     "text": "沒有觸控螢幕。",
-    "ttft_s": 0.048,
-    "tps": 63.5,
+    "ttft_s": 0.076,
+    "tps": 65.49,
     "token_count": 6,
     "query": "有沒有觸控螢幕？"
   },
   {
-    "text": "Yes, the AORUS MASTER 16 AM6H supports Thunderbolt, with the following versions depending on the model:\n\n- For model BZH: Thunderbolt™5 (via Type-C with Thunderbolt™5)\n- For model BYH: Thunderbolt™4 (via Type-C with Thunderbolt™4)\n- For model BXH: Thunderbolt™4 (via Type-C with Thunderbolt™4)",
-    "ttft_s": 0.13,
-    "tps": 77.0,
-    "token_count": 86,
+    "text": "Yes, the AORUS MASTER 16 AM6H supports Thunderbolt, with the following versions:\n\n- On the **Left Side**: Thunderbolt™5 (via Type-C with Thunderbolt™5)\n- On the **Right Side**: Thunderbolt™4 (via Type-C with Thunderbolt™4)",
+    "ttft_s": 0.133,
+    "tps": 77.71,
+    "token_count": 64,
     "query": "Does it support Thunderbolt? What version?"
   },
   {
     "text": "這台筆電支援 WiFi 7（802.11be 2x2）。  \n重量大概為 ~2.5 kg。",
-    "ttft_s": 0.126,
-    "tps": 76.0,
+    "ttft_s": 0.072,
+    "tps": 77.57,
     "token_count": 31,
     "query": "這台筆電支援 WiFi 幾代？重量大概多重？"
   }

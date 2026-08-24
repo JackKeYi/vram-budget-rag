@@ -1,7 +1,9 @@
 import json
+
 import numpy as np
-import httpx
+
 from vram_budget_rag.embedding_client import get_embedding
+
 with open("../data/processed/chunks.json", encoding="utf-8") as f:
     chunk_records = json.load(f)
 

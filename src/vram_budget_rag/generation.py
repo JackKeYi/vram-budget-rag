@@ -1,9 +1,10 @@
-from vram_budget_rag.retrieval import search
-import httpx
 import json
-import time
 import re
+import time
 
+import httpx
+
+from vram_budget_rag.retrieval import search
 
 system_prompt = """
 你是 GIGABYTE AORUS MASTER 16 AM6H 的產品規格問答助手。

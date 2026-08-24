@@ -10,7 +10,7 @@ RAW_HTML_PATH = PROJECT_ROOT / "data" / "raw" / "aorus_master_16_am6h.html"
 OUTPUT_PATH = PROJECT_ROOT / "data" / "processed" / "raw_by_sku.json"
 
 NUXT_DATA_RE = re.compile(
-    r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', re.S
+    r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', re.DOTALL
 )
 
 SKU_TITLE_MAP = {

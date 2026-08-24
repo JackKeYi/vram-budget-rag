@@ -1,4 +1,6 @@
 import json
+
+
 # 從「HTML 結構」變成「跨型號值比對」)。相同 → 這個類別產生 1 筆 (類別, 值, ["BZH","BYH","BXH"]);不同 → 產生 3 筆，各自帶自己的型號。
 def build_records(by_sku: dict) -> list[tuple[str, str, list[str]]]: # 輸出(類別, 值, ["BZH","BYH","BXH"]) 格式
     product_types = list(by_sku.keys()) # ["BZH", "BYH", "BXH"]

@@ -1,0 +1,72 @@
+[
+  {
+    "text": "AORUS MASTER 16 AM6H 最大支援記憶體為 64GB DDR5 5600MHz。",
+    "ttft_s": 0.049,
+    "tps": 76.31,
+    "token_count": 30,
+    "query": "AORUS MASTER 16 AM6H 記憶體最大支援多少？"
+  },
+  {
+    "text": "螢幕更新率是 240 Hz。",
+    "ttft_s": 0.084,
+    "tps": 74.77,
+    "token_count": 11,
+    "query": "螢幕更新率是多少赫茲？"
+  },
+  {
+    "text": "顯卡 VRAM 大小依照適用型號不同而有所不同，具體如下：\n\n- **適用型號: BYH**  \n  VRAM: 16GB GDDR7\n\n- **適用型號: BZH**  \n  VRAM: 24GB GDDR7\n\n- **適用型號: BXH**  \n  VRAM: 12GB GDDR7",
+    "ttft_s": 0.056,
+    "tps": 75.86,
+    "token_count": 83,
+    "query": "顯卡 VRAM 多大？"
+  },
+  {
+    "text": "The battery capacity is 99Wh.",
+    "ttft_s": 0.082,
+    "tps": 75.46,
+    "token_count": 9,
+    "query": "What is the battery capacity?"
+  },
+  {
+    "text": "AORUS MASTER 16 AM6H 根據適用型號不同，擁有不同的 GPU，分別如下：\n\n- 適用型號: BYH → 擁有 NVIDIA® GeForce RTX™ 5080 Laptop GPU  \n- 適用型號: BZH → 擁有 NVIDIA® GeForce RTX™ 5090 Laptop GPU  \n- 適用型號: BXH → 擁有 NVIDIA® GeForce RTX™ 5070 Ti Laptop GPU",
+    "ttft_s": 0.067,
+    "tps": 67.62,
+    "token_count": 99,
+    "query": "What GPU does the AORUS MASTER 16 have?"
+  },
+  {
+    "text": "這台 laptop 的儲存裝置規格如下：\n\n- 支援 1x PCIe Gen5 M.2 slot  \n- 支援 1x PCIe Gen4x4 M.2 slot  \n- 最大可達 **4TB PCIe NVMe™ M.2 SSD**\n\n※ 儲存容量可能會因國家或地區而異，建議洽詢當地經銷商或零售商取得最新產品資訊。",
+    "ttft_s": 0.098,
+    "tps": 73.81,
+    "token_count": 85,
+    "query": "這台 laptop 的 storage 有多大？"
+  },
+  {
+    "text": "背景資料中未提及 BXH 型號的顯示晶片規格。因此無法提供相關資訊。",
+    "ttft_s": 0.078,
+    "tps": 73.24,
+    "token_count": 22,
+    "query": "BXH 型號的顯示晶片規格是什麼？"
+  },
+  {
+    "text": "沒有觸控螢幕。",
+    "ttft_s": 0.07,
+    "tps": 62.42,
+    "token_count": 6,
+    "query": "有沒有觸控螢幕？"
+  },
+  {
+    "text": "是的，AORUS MASTER 16 AM6H 支援 Thunderbolt，版本如下：\n\n- **左側 (Left Side)**：支援 Thunderbolt™5（透過 Type-C 連接埠）\n- **右側 (Right Side)**：支援 Thunderbolt™4（透過 Type-C 連接埠）\n\n因此，本產品支援 Thunderbolt 4 和 Thunderbolt 5。",
+    "ttft_s": 0.075,
+    "tps": 76.67,
+    "token_count": 82,
+    "query": "Does it support Thunderbolt? What version?"
+  },
+  {
+    "text": "這台筆電支援 WiFi 7（802.11be 2x2）。\n\n重量大概為 ~2.5 kg。  \n（註：實際重量可能因配置、製造工藝及測量方法而略有差異。）",
+    "ttft_s": 0.087,
+    "tps": 77.08,
+    "token_count": 55,
+    "query": "這台筆電支援 WiFi 幾代？重量大概多重？"
+  }
+]

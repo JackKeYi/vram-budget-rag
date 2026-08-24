@@ -1,33 +1,40 @@
 # vram-budget-rag
 
-在 4GB VRAM 限制下，手寫 RAG 系統回答 GIGABYTE AORUS MASTER 16 AM6H 的產品規格問題，支援繁體中文與英文混合提問、Streaming 串流輸出。Chunking、Retrieval、Generation 三個 RAG 核心模組皆為純 Python 手寫實作，未使用 LangChain / LlamaIndex 等高階框架。
+在 4GB VRAM 限制下，建立 RAG 系統回答 GIGABYTE AORUS MASTER 16 AM6H 的產品規格問題，支援繁體中文與英文混合提問、Streaming 串流輸出。
+
+於 NVIDIA DGX Spark（ARM64 + GB10 Blackwell，128GB 統一記憶體）上開發與迭代測試；由於該架構無獨立顯存、無法直接驗證 VRAM 用量，另於 Google Colab（NVIDIA T4，獨立顯存）完成最終的 4GB VRAM 限制驗證。
+
+
 ## 專案結構
 
 ```
 vram-budget-rag/
-├── pyproject.toml          # uv 環境設定
+├── pyproject.toml # uv 環境設定
 ├── uv.lock
 ├── README.md
+├── main.py # 互動式 CLI demo：輸入問題，取得 streaming 回答
 ├── data/
-│   ├── raw/                 # 原始網頁 HTML
-│   │   └── aorus_master_16_am6h.html
-│   └── processed/           # pipeline 各階段產出（依序執行 scripts/ 後產生）
-│       ├── raw_by_sku.json  # extract_specs.py 產出：三型號各自的 {類別: 值}
-│       ├── records.json     # build_records.py 產出：(類別, 值, 適用型號清單)
-│       ├── chunks.json      # build_chunks.py 產出：19 個 chunk 文字 + metadata
-│       ├── index.npy        # build_index.py 產出：19 × 1024 embedding 向量
-│       └── eval_results.json # 評測結果（TTFT/TPS + 10 題問答記錄）
-├── scripts/                 # 一次性資料處理流程
-│   ├── extract_specs.py
-│   ├── build_records.py
-│   ├── build_chunks.py
-│   ├── build_index.py
-│   └── test_retrieval.py
-└── src/vram_budget_rag/     
-    ├── __init__.py  
-    ├── embedding_client.py  # 呼叫 embedding server，回傳向量
-    ├── retrieval.py         # 手寫 cosine similarity 檢索
-    └── generation.py        # RAG prompt 組裝 + streaming 生成 + TTFT/TPS 量測
+│ ├── raw/ # 原始網頁 HTML
+│ │ └── aorus_master_16_am6h.html
+│ └── processed/ # pipeline 各階段產出（依序執行 scripts/ 後產生）
+│ ├── raw_by_sku.json # extract_specs.py 產出：三型號各自的 {類別: 值}
+│ ├── records.json # build_records.py 產出：(類別, 值, 適用型號清單)
+│ ├── chunks.json # build_chunks.py 產出：19 個 chunk 文字 + metadata
+│ ├── index.npy # build_index.py 產出：19 × 1024 embedding 向量
+│ ├── eval_results.json # 評測結果（TTFT/TPS + 10 題問答記錄）
+│ └── old_eval_results.json # 加入英文 few-shot 前的評測結果，供前後比較
+├── scripts/ # 一次性資料處理與測試流程，依序執行
+│ ├── extract_specs.py
+│ ├── build_records.py
+│ ├── build_chunks.py
+│ ├── build_index.py
+│ ├── test_retrieval.py
+│ └── test_generation.py # 跑 10 題定量/定性測試，產出 eval_results.json
+└── src/vram_budget_rag/ # 核心邏輯（可重複呼叫）
+├── __init__.py
+├── embedding_client.py # 呼叫 embedding server，回傳向量
+├── retrieval.py # cosine similarity 檢索 + 同類別自動補完
+└── generation.py # RAG prompt 組裝 + streaming 生成 + TTFT/TPS 量測
 ```
 ## 啟動步驟
 
@@ -41,12 +48,14 @@ uv sync
 ### 2. 編譯 llama.cpp（可攜式，不綁定特定 GPU 架構）
 
 ```bash
+sudo apt update
+sudo apt install -y git cmake build-essential libcurl4-openssl-dev libssl-dev
 git clone https://github.com/ggml-org/llama.cpp ~/llama.cpp
 cd ~/llama.cpp
 cmake -B build -DGGML_NATIVE=ON -DGGML_CUDA=ON -DGGML_CURL=ON -DGGML_RPC=ON
 cmake --build build --config Release --target llama-server -j
 ```
-- C/C++ 編譯環境（`gcc`/`g++`）
+
 > `GGML_NATIVE=ON` 會自動偵測執行編譯當下的 GPU 架構，同一份指令在不同硬體上都能正確編譯，不綁定任何特定 GPU 型號。
 
 ### 3. 啟動生成模型 server
@@ -79,68 +88,77 @@ uv run python3 build_index.py       # 呼叫 embedding server，產出 index.npy
 - **`extract_specs.py`**：規格頁實為 Nuxt.js 框架，資料序列化於 `<script id="__NUXT_DATA__">` 的 JSON payload（非傳統 `<table>`），三個型號各自為獨立完整清單。
 - **`build_records.py`**：跨型號逐項比對決定共用/差異（結果：17 項規格中僅「顯示晶片」因型號而異），而非預先寫死分類邏輯。
 - **`build_chunks.py`**：採用 structure-aware chunking，以「一個規格類別」為最小單位，每個 chunk 含型號標籤與規格內容，確保單獨檢索時仍語意完整。
-- **`build_index.py`** 及檢索邏輯：使用 cosine similarity，不依賴向量資料庫；19 個 chunk 規模以 numpy 向量化一次計算全部相似度。
+- **`build_index.py`**：呼叫 embedding server，19 個 chunk 各自轉換成向量存為 `index.npy`。
 
 ### 6. 測試檢索與問答
 
 ```bash
 uv run python3 test_retrieval.py
-uv run python3 ../src/vram_budget_rag/generation.py
+uv run python3 test_generation.py
+```
+### 7. 互動式 Demo
+
+```bash
+cd ~/vram-budget-rag
+uv run python3 main.py
 ```
 
+輸入問題（中文/英文皆可），可即時看到 streaming 輸出；輸入 `exit` 離開。
 ## 模型選擇理由
 
 **生成模型：`bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF:Q4_K_M`（約 2.50GB）**
 
-- **選擇 Qwen 模型家族**：任務硬性要求支援繁體中文與英文混合提問。Qwen 系列由中文語料佔比高的團隊訓練，中文（尤其是中英混合語境）表現顯著優於 Phi-4-mini、Llama 等以英文語料為主的同量級模型。但 Qwen 訓練語料以簡體中文為主，繁體輸出存在簡體字洩漏風險，所以後續有在 system prompt 明確要求「務必使用繁體中文，禁止使用簡體字」。
-- **選擇 Instruct-2507（非思考版）而非官方原始 Qwen3-4B**：原始 Qwen3-4B 是 thinking/non-thinking 可切換的 hybrid 模型，若未每次手動加上 `/no_think`，可能吐出 `<think>` 推理過程，污染 TTFT/TPS 量測，且規格問答屬於檢索後的事實性回答任務，不需要額外推理能力。Instruct-2507 架構上就不會有思考模式，不需要仰賴使用者每次記得加特殊 token。
-- **選擇 bartowski 標準 GGUF 量化（K-quant）**：確保能在目標場景（消費級筆電）上實際運作，使用跨硬體可攜的標準 GGUF 格式。
+- **選擇 Qwen 模型家族**：任務要求支援繁體中文與英文混合提問。Qwen 系列中文語料佔比高，中英混合表現優於 Phi-4-mini、Llama 等以英文為主的同量級模型；但訓練語料以簡體中文為主，繁體輸出有簡體字洩漏風險，因此於 system prompt 明確要求禁止使用簡體字（詳見已知限制第 3 點）。
+- **選擇 Instruct-2507（非思考版）**：原始 Qwen3-4B 為 thinking/non-thinking 可切換的 hybrid 模型，若未加 `/no_think` 可能吐出 `<think>` 推理過程，污染 TTFT/TPS 量測；規格問答屬事實性回答，不需額外推理能力。
+- **選擇 bartowski 標準 GGUF 量化（K-quant）**：跨硬體可攜，確保能在目標場景（消費級筆電）上實際運作。
 
 **Embedding 模型：`Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0`（約 0.64GB），強制 CPU 執行（`-ngl 0`）**
 
-- 多語言支援涵蓋繁體中文與英文，滿足語系需求。
-- **不放上 GPU**：Embedding 只在建索引與單次查詢時被呼叫，不在生成模型的 TTFT/TPS 路徑上。將其固定於 CPU，把完整 4GB VRAM 預算保留給生成模型的權重、KV cache 與 compute buffer，同時讓「檢索延遲」與「生成延遲」在評測方法論上能被清楚拆分報告，而非混在一起。
+- 多語言支援涵蓋繁體中文與英文。
+- **不放上 GPU**：Embedding 只在建索引與單次查詢時被呼叫，不在生成模型的 TTFT/TPS 路徑上，固定於 CPU 可把完整 4GB 預算留給生成模型，並讓檢索延遲與生成延遲在評測上能分開報告。
 
 
 ## 如何符合 4GB VRAM
 
 **cgroup 記憶體硬限制驗證**
 
-以 `systemd-run --scope -p MemoryMax=1G` 測試（低於模型理論需求 2.5GB+），模型仍正常啟動並運作。此結果證實 Linux cgroup 的記憶體 controller 未能攔截 CUDA 驅動程式配置的 GPU 記憶體，因此沒有採納 cgroup 作為容量驗證方法。
+以 `systemd-run --scope -p MemoryMax=1G` 測試（低於模型理論需求 2.5GB+），模型仍正常啟動並運作，證實 Linux cgroup 未能攔截 CUDA 驅動配置的 GPU 記憶體，因此不採納為驗證方法。
 
 **Colab 真實獨立 VRAM 實測**
 
-於 Google Colab（NVIDIA T4，15360 MiB 獨立顯存）以可攜式建置指令重新編譯 llama.cpp 並啟動相同的生成模型組合，以 `nvidia-smi --query-gpu=memory.used` 量測：
+於 Google Colab（NVIDIA T4，15360 MiB 獨立顯存）以可攜式建置指令重新編譯並啟動相同模型組合，以 `nvidia-smi --query-gpu=memory.used` 量測：
 
 - 載入前 baseline：0 MiB
 - 載入模型後：3155 MiB
 - **實際佔用：3155 MiB（約 3.08GB），低於 4096 MiB（4GB）目標，餘裕 941 MiB（約 23%）**
 
-實測確認生成模型（Qwen3-4B-Instruct-2507, Q4_K_M, `--ctx-size 4096 --parallel 1`）可於 4GB VRAM 限制內完整運作。
-
-
+實測確認生成模型（Q4_K_M, `--ctx-size 4096 --parallel 1`）可於 4GB VRAM 限制內完整運作。
 ## 評測結果
 
 ### 定量：TTFT / TPS
 
 10 題測試問題（涵蓋純中文、純英文、中英混合）的平均值：
 
-- **平均 TTFT：0.082 秒**（範圍 0.068–0.096 秒）
-- **平均 TPS：74.36 tokens/s**（範圍 64.99–77.14 tokens/s）
+- **平均 TTFT：0.087 秒**（範圍 0.048–0.130 秒）
+- **平均 TPS：74.91 tokens/s**（範圍 63.50–77.43 tokens/s；最低值出現於答案僅 6 個 token 的題目，短生成使 TPS 量測雜訊較大）
 
+TPS 不受查詢內容影響，反映 decode 階段為硬體記憶體頻寬綁定的特性。
+
+**加入英文 few-shot 前後比較**（詳見已知限制第 2 點）：平均 TTFT 由 0.075s 上升至 0.087s（+16%），平均 TPS 微幅上升（73.32 → 74.91，屬量測雜訊範圍）。符合預期：few-shot 增加純英文查詢的 prompt 長度，影響 prefill（TTFT），不影響 decode 速度（TPS 僅由硬體與模型決定）。
 
 ### 定性：Pipeline 行為觀察
 
 | 測試情境 | 觀察結果 |
 |---|---|
-| 中文/英文/中英混合提問 | 檢索結果一致，驗證跨語言查詢的語意穩定性 |
-| 未指定型號的多型號規格查詢 | 多數情況下可撈出全部三個型號並分別列出答案 |
-| 規格表未涵蓋的問題（如觸控螢幕） | 正確拒答，未編造答案 |
-| 明確指定型號代號查詢 | 未如預期提升檢索精確度，顯示問題根源在於 chunk 間相似度過高，而非查詢缺乏關鍵字 |
-
+| 中文/英文/中英混合提問 | 檢索結果一致，語意穩定 |
+| 未指定型號的多型號查詢 | 同類別自動補完後，穩定列出三型號 |
+| 規格表未涵蓋的問題 | 正確拒答，未編造 |
+| 明確指定型號代號查詢 | 原始 top-k 未命中該類別，補完機制未觸發（見限制 1） |
 
 ## 已知限制 / 未來改進
 
-1. **多型號類別的 top-k 排擠問題**：同一類別下高度相似的 chunk（如三個顯示晶片變體），彼此相似度分數過於接近 top-k 截斷邊界，導致同一查詢在不同執行時機可能得到不一致的檢索結果。
-2. **英文提問的語言規則遵循不穩定**：簡短事實性問題能正確以英文回答，但需列舉多筆資訊的複雜問題有較高機率仍以繁體中文回答，違反 system prompt 的語言規則。推測與答案複雜度相關，可能需要加強 prompt 指令強度或加入 few-shot 範例改善。
-3. **曾觀察到單次簡體字洩漏**（「显卡」），非源自檢索內容，推測為生成階段的局部字元選擇問題。後續兩輪共 20 題完整回歸測試中未再復現，判斷為低頻率、非系統性問題。
+1. **多型號 top-k 排擠問題（已部分修正）**：同類別 chunk 相似度過於接近排序邊界，導致檢索不穩定。改採「同類別自動補完」機制，重測穩定。
+    - 待改善：若原始 top-k 完全未命中該類別（如直接指定型號查詢），補完機制無法觸發，根本解法待改善 embedding 對型號代號的區分度。
+2. **英文語言規則遵循(已改善)**：題目稍微複雜有時候還是會切回中文，單獨加強 system prompt 無效；追加英文 few-shot（僅純英文查詢時注入）後以原失敗案例重測，穩定改善，代價為該類查詢平均 TTFT 上升約 16%（0.075s → 0.087s）。
+3. **簡體字洩漏(已改善)**：曾出現單次「显卡」洩漏，強化 prompt 逐字檢查指令後，後續三輪共 30 題未復現，判斷為低頻非系統性問題。
+4. **跨硬體 / GPU 架構可攜性未完整驗證**：建置指令已於同一硬體（DGX Spark）分別以 clang 與 gcc/g++ 驗證成功，證實不綁定特定編譯器；但受限於測試環境（其他伺服器無 sudo 權限或缺少編譯工具），未能於不同 GPU 架構實際驗證，`GGML_NATIVE=ON` 在更廣泛硬體組合下的表現尚待驗證。

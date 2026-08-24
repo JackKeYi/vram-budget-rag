@@ -3,8 +3,11 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 
-RAW_HTML_PATH = Path("data/raw/aorus_master_16_am6h.html")
-OUTPUT_PATH = Path("data/processed/raw_by_sku.json")
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPT_DIR.parent
+
+RAW_HTML_PATH = PROJECT_ROOT / "data" / "raw" / "aorus_master_16_am6h.html"
+OUTPUT_PATH = PROJECT_ROOT / "data" / "processed" / "raw_by_sku.json"
 
 NUXT_DATA_RE = re.compile(
     r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', re.S
